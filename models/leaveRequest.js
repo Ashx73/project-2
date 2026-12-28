@@ -48,6 +48,6 @@ const leaveRequestSchema = new mongoose.Schema({
     comments: [commentSchema]
 }, {timestamps: true})
 
-const LeaveRequest = mongoose.model('LeaveRequest', userSchema)
+const LeaveRequest = mongoose.model('LeaveRequest', leaveRequestSchema)
 
 module.exports = LeaveRequest

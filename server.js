@@ -13,7 +13,7 @@ const { MongoStore } = require('connect-mongo')
 const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
-
+const leaveRequestCtrl = require('./controllers/leaveRequest')
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -49,9 +49,28 @@ app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
+// ---------------- LEAVE REQUEST ROUTES ------------------- //
+app.get('/leaverequset', leaveRequestCtrl.index)
+
+
+
+// ---------------- COMMENTS ROUTES ------------------- //
+
+
+
+
+
+
+
+
+
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000"
+
+app.get('/*splat', (req, res) => {
+    res.render('error.ejs', { message: '404 Page Not Found' })
+})
 
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`)

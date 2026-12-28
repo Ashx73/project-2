@@ -35,7 +35,10 @@ const userSchema = new mongoose.Schema({
         enum: ['Employee', 'Manager', 'HR'],
         default: 'Employee',
         required: true,
-    }
+    },
+
+    // نسوي ابروفل حق ادمن 
+
 }, { timestamps: true })
 
 const User = mongoose.model('User', userSchema)
