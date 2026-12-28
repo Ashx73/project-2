@@ -1,13 +1,50 @@
 <%- include('../partials/head') %>
 <body>
-    <h1>Create a new account!</h1>
-    <form action="/auth/signup" method="POST">
-        Username: <input type="text" name="username">
-        <br>
-        Password: <input type="password" name="password">
-        <br>
-        Confirm Password: <input type="password" name="confirmPassword">
-        <button type="submit">Sign Up</button>
-    </form>
+    <%- include('../partials/nav') %>
+    
+    <main>
+        <h1>Create a new account!</h1>
+        <form action="/auth/signup" method="POST">
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" required>
+            <br>
+
+            <label for="fullName">Full Name:</label>
+            <input type="text" name="fullName" id="fullName" required>
+            <br>
+
+            <label for="jobTitle">Job Title:</label>
+            <input type="text" name="jobTitle" id="jobTitle" required>
+            <br>
+            <label for="department">Department:</label>
+            <select name="department" id="department" required>
+                <option value="" disabled selected>Select department</option>
+                <option value="CEO Office">CEO Office</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Finance">Finance</option>
+                <option value="Public Relations">Public Relations</option>
+                <option value="Information Technology">Information Technology</option>
+            </select>
+            <br>
+
+            <label for="role">Role:</label>
+            <select name="role" id="role" required>
+                <option value="Employee" selected>Employee</option>
+                <option value="Manager">Manager</option>
+                <option value="HR_Admin">HR Admin</option>
+            </select>
+            <br>
+
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" required>
+            <br>
+
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" name="confirmPassword" id="confirmPassword" required>
+            <br>
+
+            <button type="submit">Sign Up</button>
+        </form>
+    </main>
 </body>
 </html>

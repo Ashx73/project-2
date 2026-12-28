@@ -1,17 +1,21 @@
 <%- include('./partials/head') %>
 <body>
+    <%- include('./partials/nav') %>
 
-    <% if (user) { %>
-        <h1>Welcome to the app, <%= user.username %></h1>
-        <form action="/auth/signout?_method=DELETE" method="POST">
-            <button type="submit">Sign Out</button>
-        </form>
-        <p><a href="/dashboard">View Dashboard</a></p>
-    <% } else { %>
-        <h1>Welcome to the app!</h1>
-        <a href="/auth/signup/">Sign Up</a>
-        <a href="/auth/signin">Sign In</a>
-    <% } %>
-
+    <main>
+        <% if (user) { %>
+            <h1>Welcome back, <%= user.username %>!</h1>
+            <p>Ready to check your leave balance or submit a new request?</p>
+            <p><a href="/dashboard">View Dashboard</a></p>
+            <form action="/auth/signout?_method=DELETE" method="POST">
+                <button type="submit">Sign Out</button>
+            </form>
+        <% } else { %>
+            <h1>Employee Leave Request Portal</h1>
+            <p>Submit, track, and manage time-off requests in one place.</p>
+            <a href="/auth/signup/">Sign Up</a>
+            <a href="/auth/signin">Sign In</a>
+        <% } %>
+    </main>
 </body>
 </html>
