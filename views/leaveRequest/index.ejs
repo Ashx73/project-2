@@ -2,9 +2,42 @@
 <body>
     <%- include('../partials/nav') %>
     <main>
-        <h1>Leave Request</h1>
-         <p>Requests will go here.</p>
-
+        <div class="">
+            <h1>Leave Requests</h1>
+            <a href="/leaveRequests/new" class="">+ New Request</a>
+        </div>
+        <% if (leaveRequests.length === 0) { %>
+            <p>No leave requests found yet.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% leaveRequests.forEach((request) => { %>
+                        <tr>
+                            <td><%= request.employee.fullName || request.employee.username %></td>
+                            <td><%= request.leaveType %></td>
+                            <td><%= request.startDate %></td>
+                            <td><%= request.endDate %></td>
+                            <td>
+                                <span> <%= request.status %></span>
+                            </td>
+                            <td>
+                                <a href="/leaveRequests/<%= request._id %>">View</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
     </main>
 </body>
 </html>

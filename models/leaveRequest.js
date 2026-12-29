@@ -19,7 +19,7 @@ const commentSchema = new mongoose.Schema({
 const leaveRequestSchema = new mongoose.Schema({
     leaveType: {
         type: String,
-        enum: ['Annual Leave', 'Sick Leave', 'Emergency', 'Unpaid'],
+        enum: ['Annual', 'Sick', 'Emergency', 'Unpaid'],
         required: true,
     },
     startDate: {

@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <div class="">
+            <h1>Leave Request Details</h1>
+            <a href="/leaveRequests">← Back to All Requests</a>
+        </div>
+
+        <div class="request-details">
+            <p><strong>Employee:</strong> <%= leaveRequest.employee.fullName || leaveRequest.employee.username %></p>
+            <p><strong>Leave Type:</strong> <%= leaveRequest.leaveType %></p>
+            <p><strong>Start Date:</strong> <%= leaveRequest.startDate.toDateString() %></p>
+            <p><strong>End Date:</strong> <%= leaveRequest.endDate.toDateString() %></p>
+            <p><strong>Reason:</strong> <%= leaveRequest.reason %></p>
+            <p>
+                <strong>Status:</strong>
+                <span class="status <%= leaveRequest.status.toLowerCase() %>">
+                    <%= leaveRequest.status %>
+                </span>
+            </p>
+        </div>
+
+        <div class="actions">
+            <a href="/leaveRequests/<%= leaveRequest._id %>/edit" class="btn-primary">Edit</a>
+
+            <form action="/leaveRequests/<%= leaveRequest._id %>?_method=DELETE" method="POST" style="display: inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
