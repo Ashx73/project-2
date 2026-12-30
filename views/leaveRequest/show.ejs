@@ -22,11 +22,29 @@
         </div>
 
         <div class="actions">
-            <a href="/leaveRequests/<%= leaveRequest._id %>/edit" class="button">Edit</a>
+            <% if ((user.role === 'employee' && leaveRequest.status === 'pending') || 
+                (user.role === 'HR' && leaveRequest.status === 'approved')) { %>
+                <a href="/leaveRequests/<%= leaveRequest._id %>/edit" class="button">Edit</a>
 
-            <form action="/leaveRequests/<%= leaveRequest._id %>?_method=DELETE" method="POST">
-                <button type="submit">Delete</button>
-            </form>
+                <form action="/leaveRequests/<%= leaveRequest._id %>?_method=DELETE" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            <% } %>
+        </div>    
+
+        <div class="action">
+
+            <% if (user.role === 'manager' && leaveRequest.status === 'pending') { %>
+                <form action="/leaveRequests/<%= leaveRequest._id %>/status?_method=PUT" method="POST">
+                    <input type="hidden" name="status" id="status" value="approved">
+                    <button type="submit">approved</button>
+                </form>
+                
+                <form action="/leaveRequests/<%= leaveRequest._id %>/status?_method=PUT" method="POST">
+                    <input type="hidden" name="status" id="status" value="rejected">
+                    <button type="submit">Reject</button>
+                </form>
+            <% } %>
         </div>
     </main>
 </body>

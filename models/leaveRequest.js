@@ -10,10 +10,6 @@ const commentSchema = new mongoose.Schema({
         ref: 'User',
         required: true,
     },
-    createdAt: {
-        type: Date,
-        required: true,
-    }
 },{timestamps: true})
 
 const leaveRequestSchema = new mongoose.Schema({
@@ -36,8 +32,8 @@ const leaveRequestSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['Pending', 'Approved', 'Rejected'],
-        default: 'Pending',
+        enum: ['pending', 'approved', 'rejected'],
+        default: 'pending',
         required: true,
     },
     employee: {

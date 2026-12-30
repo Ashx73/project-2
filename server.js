@@ -57,6 +57,7 @@ app.get('/leaveRequests/:leaveRequestId', isSignedIn, leaveRequestCtrl.show)
 app.get('/leaveRequests/:leaveRequestId/edit', isSignedIn, leaveRequestCtrl.edit)
 app.put('/leaveRequests/:leaveRequestId', isSignedIn, leaveRequestCtrl.update)
 app.delete('/leaveRequests/:leaveRequestId', isSignedIn, leaveRequestCtrl.deleteRequest)
+app.put('/leaveRequests/:leaveRequestId/status', isSignedIn, leaveRequestCtrl.updateStatus)
 
 // ---------------- COMMENTS ROUTES ------------------- //
 

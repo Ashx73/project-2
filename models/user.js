@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema({
     },
     department: {
         type: String,
-        enum: ['CEO Office', 'Human Resources', 'Finance', 'Public Relations', 'Information Technology'],
+        enum: ['CEO office', 'human resources', 'finance', 'public relations', 'information technology'],
         required: true,
     },
     jobTitle: {
@@ -32,8 +32,8 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ['Employee', 'Manager', 'HR'],
-        default: 'Employee',
+        enum: ['employee', 'manager', 'HR'],
+        default: 'employee',
         required: true,
     },
 
