@@ -81,7 +81,7 @@ nav a:hover {
 /* Forms */
 
 main form {
-    max-width: 450px;
+    max-width: 100%;
 }
 
 main form br {
