@@ -18,12 +18,12 @@ const create = async (req,res) =>{
 }
 
 const show = async (req,res) => {
-    const allLeves = await LeaveRequest.findById(req.params.leaveRequestId)
+    const allLeves = await LeaveRequest.findById(req.params.leaveRequestId).populate('employee')
     res.render('leaveRequest/show.ejs', {leaveRequest: allLeves })
 }
 
 const edit = async (req,res) => {
-    const allLeves = await LeaveRequest.findById(req.params.leaveRequestId)
+    const allLeves = await LeaveRequest.findById(req.params.leaveRequestId).populate('employee')
     res.render('leaveRequest/edit.ejs', {leaveRequest: allLeves})
 }
 

@@ -88,7 +88,7 @@ main form br {
     display: none;
 }
 
-input, textarea {
+input, select, textarea {
     display: block;
     width: 100%;
     padding: 0.75rem;
@@ -96,6 +96,8 @@ input, textarea {
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     font: inherit;
+    background: var(--surface);
+    color: var(--text);
 }
 
 /* Buttons */
@@ -127,3 +129,94 @@ nav button {
     padding: 1rem;
     border-radius: 0.5rem;
 }
+.header-row {
+    display: flex ;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.header-row {
+    margin: 0;
+}
+
+/* table */
+ttable {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+thead {
+    background: var(--background);
+}
+
+th, td {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-family: "Manrope", sans-serif;
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+/*Status Badges*/
+.status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status.pending {
+    background: #fef3c7;
+    color: var(--accent);
+}
+
+.status.approved {
+    background: #dcfce7;
+    color: var(--success);
+}
+
+.status.rejected {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+/* Details Card (show.ejs) لازم اسوي حق البقيه تغيير الكلاس*/
+.request-details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.request-details p {
+    margin: 0.75rem 0;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+

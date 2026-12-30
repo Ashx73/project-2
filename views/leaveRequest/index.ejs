@@ -2,9 +2,9 @@
 <body>
     <%- include('../partials/nav') %>
     <main>
-        <div class="">
+        <div class="header-row">
             <h1>Leave Requests</h1>
-            <a href="/leaveRequests/new" class="">+ New Request</a>
+            <a href="/leaveRequests/new" class="button">+ New Request</a>
         </div>
         <% if (leaveRequests.length === 0) { %>
             <p>No leave requests found yet.</p>
@@ -25,10 +25,10 @@
                         <tr>
                             <td><%= request.employee.fullName || request.employee.username %></td>
                             <td><%= request.leaveType %></td>
-                            <td><%= request.startDate %></td>
-                            <td><%= request.endDate %></td>
+                            <td><%= request.startDate.toDateString() %></td>
+                            <td><%= request.endDate.toDateString() %></td>
                             <td>
-                                <span> <%= request.status %></span>
+                                <span class="status <%= request.status.toLowerCase() %>"><%= request.status %></span>
                             </td>
                             <td>
                                 <a href="/leaveRequests/<%= request._id %>">View</a>
