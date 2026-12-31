@@ -21,31 +21,47 @@
             </p>
         </div>
 
-        <div class="actions">
-            <% if ((user.role === 'employee' && leaveRequest.status === 'pending') || 
-                (user.role === 'HR' && leaveRequest.status === 'approved')) { %>
+        <% if ((user.role === 'employee' && leaveRequest.status === 'pending') || 
+        (user.role === 'HR' && leaveRequest.status === 'approved')) { %>
+            <div class="actions">
                 <a href="/leaveRequests/<%= leaveRequest._id %>/edit" class="button">Edit</a>
 
                 <form action="/leaveRequests/<%= leaveRequest._id %>?_method=DELETE" method="POST">
                     <button type="submit">Delete</button>
                 </form>
-            <% } %>
-        </div>    
+            </div>    
+        <% } %>
 
-        <div class="action">
-
-            <% if (user.role === 'manager' && leaveRequest.status === 'pending') { %>
+        <% if (user.role === 'manager' && leaveRequest.status === 'pending') { %>
+        <div class="request-details">
                 <form action="/leaveRequests/<%= leaveRequest._id %>/status?_method=PUT" method="POST">
-                    <input type="hidden" name="status" id="status" value="approved">
-                    <button type="submit">approved</button>
+                    <label for="commentText">Comment</label>
+                    <textarea name="commentText" id="commentText" placeholder="Add a comment or reason..."></textarea>
+                    
+                    <div class="actions">
+                        <button type="submit" name="status" value="rejected">Reject</button>
+                        <button type="submit" name="status" value="approved">approved</button>
+                    </div>    
                 </form>
-                
-                <form action="/leaveRequests/<%= leaveRequest._id %>/status?_method=PUT" method="POST">
-                    <input type="hidden" name="status" id="status" value="rejected">
-                    <button type="submit">Reject</button>
-                </form>
+            </div>
             <% } %>
-        </div>
+
+
+
+            <div class="request-details">
+                <h3>Comments:</h3>
+                <% if (leaveRequest.comments.length === 0) { %>
+                    <p> No comments yet.</p>
+                <% } else { %>
+                    <% leaveRequest.comments.forEach ((comment) => { %>
+                        <div>
+                            <p><%= comment.author.fullName || comment.author.username %></p>
+                            <p><%= comment.text %></p>
+                        </div>
+
+                     <%}) %>
+                <% } %>
+            </div>
     </main>
 </body>
 </html>

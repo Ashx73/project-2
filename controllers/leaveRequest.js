@@ -51,7 +51,7 @@ const deleteRequest = async (req, res) => {
     res.redirect('/leaveRequests') 
 }
 const updateStatus = async (req,res) => {
-    const foundLeave = await LeaveRequest.findById(req.params.LeaveRequestId)
+    const foundLeave = await LeaveRequest.findById(req.params.leaveRequestId)
     if (!foundLeave) {
         return res.render('error.ejs', {message: 'Leave request not found.'})
     }
@@ -64,7 +64,7 @@ const updateStatus = async (req,res) => {
     if(req.body.commentText && req.body.commentText.trim() !== '' ){
          foundLeave.comments.push({
             text: req.body.commentText, 
-            author: req.body.user._id
+            author: req.session.user._id
         })
     }
     await foundLeave.save()

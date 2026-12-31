@@ -29,7 +29,8 @@ const signUp = async (req, res) => {
     
     req.session.user = {
         username: createdUser.username,
-        _id: createdUser._id
+        _id: createdUser._id,
+        role: createdUser.role
     }
 
     req.session.save(() => {
@@ -56,7 +57,8 @@ const signIn = async (req, res) => {
 
     req.session.user = {
         username: userInDatabase.username,
-        _id: userInDatabase._id
+        _id: userInDatabase._id,
+        role: userInDatabase.role
     }
 
     req.session.save(() => {
