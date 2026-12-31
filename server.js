@@ -50,7 +50,7 @@ app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 // ---------------- LEAVE REQUEST ROUTES ------------------- //
-app.get('/leaveRequests', leaveRequestCtrl.index)
+app.get('/leaveRequests', isSignedIn, leaveRequestCtrl.index)
 app.get('/leaveRequests/new', isSignedIn, leaveRequestCtrl.showLeaveForm)
 app.post('/leaveRequests', isSignedIn, leaveRequestCtrl.create)
 app.get('/leaveRequests/:leaveRequestId', isSignedIn, leaveRequestCtrl.show)
@@ -60,7 +60,7 @@ app.delete('/leaveRequests/:leaveRequestId', isSignedIn, leaveRequestCtrl.delete
 app.put('/leaveRequests/:leaveRequestId/status', isSignedIn, leaveRequestCtrl.updateStatus)
 
 // ---------------- COMMENTS ROUTES ------------------- //
-
+app.post('/leaveRequests/:leaveRequestId/comments', isSignedIn, leaveRequestCtrl.addComment)
 
 
 

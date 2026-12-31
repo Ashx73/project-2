@@ -208,6 +208,22 @@ th {
     align-items: center;
     gap: 1rem;
 }
+.comment {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.comment p {
+    margin: 0;
+}
+
+.comment strong {
+    font-weight: bold;
+    white-space: nowrap;
+}
 
 
 

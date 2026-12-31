@@ -2,9 +2,14 @@ const LeaveRequest = require('../models/leaveRequest')
 
 
 const index = async (req,res) => {
-    const foundLeave = await LeaveRequest.find({}).populate('employee')
-    res.render('leaveRequest/index.ejs', {leaveRequests: foundLeave})
+    let filter = {}
+    if (req.session.user.role === 'employee') {
+        filter = { employee: req.session.user._id }
+    }
+    const foundLeave = await LeaveRequest.find(filter).populate('employee')
+    res.render('leaveRequest/index.ejs', { leaveRequests: foundLeave })
 }
+
 
 const showLeaveForm = (req,res) => {
     res.render('leaveRequest/new.ejs')
@@ -22,6 +27,13 @@ const show = async (req,res) => {
     if (!foundLeave) {
         return res.render('error.ejs', { message: 'Leave request not found.' })
     }
+    const isOwner = foundLeave.employee._id.equals(req.session.user._id)
+    const isManager = req.session.user.role === 'manager'
+    const isHR = req.session.user.role === 'HR'
+
+    if (!isOwner && !isManager && !isHR) {
+        return res.render('error.ejs', { message: 'You are not authorized to view this request.' })
+    }
     res.render('leaveRequest/show.ejs', {leaveRequest: foundLeave })
 }
 
@@ -30,6 +42,12 @@ const edit = async (req,res) => {
     if (!foundLeave) {
         return res.render('error.ejs', { message: 'Leave request not found.' })
     }
+    const isOwnerAndPending = foundLeave.employee._id.equals(req.session.user._id) && foundLeave.status === 'pending'
+    const isHRAndApproved = req.session.user.role === 'HR' && foundLeave.status === 'approved'
+
+    if (!isOwnerAndPending && !isHRAndApproved) {
+    return res.render('error.ejs', { message: 'You are not authorized to modify this request.' })
+    }
     res.render('leaveRequest/edit.ejs', {leaveRequest: foundLeave})
 }
 
@@ -37,6 +55,12 @@ const update = async (req,res) => {
     const foundLeave = await LeaveRequest.findById(req.params.leaveRequestId)
     if (!foundLeave) {
         return res.render('error.ejs', { message: 'Leave request not found.' })
+    }
+    const isOwnerAndPending = foundLeave.employee._id.equals(req.session.user._id) && foundLeave.status === 'pending'
+    const isHRAndApproved = req.session.user.role === 'HR' && foundLeave.status === 'approved'
+
+    if (!isOwnerAndPending && !isHRAndApproved) {
+    return res.render('error.ejs', { message: 'You are not authorized to modify this request.' })
     }
     await LeaveRequest.findByIdAndUpdate(req.params.leaveRequestId, req.body)
     res.redirect(`/leaveRequests/${req.params.leaveRequestId}`) 
@@ -47,6 +71,12 @@ const deleteRequest = async (req, res) => {
     if (!foundLeave) {
         return res.render('error.ejs', { message: 'Leave request not found.' })
     }
+    const isOwnerAndPending = foundLeave.employee._id.equals(req.session.user._id) && foundLeave.status === 'pending'
+    const isHRAndApproved = req.session.user.role === 'HR' && foundLeave.status === 'approved'
+
+    if (!isOwnerAndPending && !isHRAndApproved) {
+    return res.render('error.ejs', { message: 'You are not authorized to modify this request.' })
+    }
     await LeaveRequest.findByIdAndDelete(req.params.leaveRequestId)
     res.redirect('/leaveRequests') 
 }
@@ -55,8 +85,8 @@ const updateStatus = async (req,res) => {
     if (!foundLeave) {
         return res.render('error.ejs', {message: 'Leave request not found.'})
     }
-    if (req.session.user.role !== 'manager' && req.session.user.role !== 'HR') {
-        return res.render('error.ejs', {message: 'Leave request not found.'})
+    if (req.session.user.role !== 'manager') {
+        return res.render('error.ejs', {message:'You are not authorized to update this request status.'})
 
     }
     foundLeave.status = req.body.status
@@ -70,6 +100,28 @@ const updateStatus = async (req,res) => {
     await foundLeave.save()
         res.redirect(`/leaveRequests/${req.params.leaveRequestId}`)
 }
+const addComment = async (req, res) => {
+    const foundLeave = await LeaveRequest.findById(req.params.leaveRequestId)
+    if (!foundLeave) {
+        return res.render('error.ejs', { message: 'Leave request not found.' })
+    }
+    const isOwner = foundLeave.employee.equals(req.session.user._id)
+    const isManager = req.session.user.role === 'manager'
+    const isHR = req.session.user.role === 'HR'
+
+    if (!isOwner && !isManager && !isHR) {
+        return res.render('error.ejs', { message: 'You are not authorized to comment on this request.' })
+    }
+
+    if (req.body.commentText && req.body.commentText.trim() !== '') {
+        foundLeave.comments.push({
+            text: req.body.commentText,
+            author: req.session.user._id
+        })
+        await foundLeave.save()
+    }
+    res.redirect(`/leaveRequests/${req.params.leaveRequestId}`)
+}
 
 
 module.exports = {
@@ -81,4 +133,5 @@ module.exports = {
     update,
     deleteRequest,
     updateStatus,
+    addComment,
 }
