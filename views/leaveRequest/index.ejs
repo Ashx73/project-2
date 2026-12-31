@@ -23,7 +23,7 @@
                 <tbody>
                     <% leaveRequests.forEach((request) => { %>
                         <tr>
-                            <td><%= request.employee.fullName || request.employee.username %></td>
+                            <td><%= request.employee.fullName %></td>
                             <td><%= request.leaveType %></td>
                             <td><%= request.startDate.toDateString() %></td>
                             <td><%= request.endDate.toDateString() %></td>

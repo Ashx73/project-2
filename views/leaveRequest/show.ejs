@@ -8,7 +8,7 @@
         </div>
 
         <div class="request-details">
-            <p><strong>Employee:</strong> <%= leaveRequest.employee.fullName || leaveRequest.employee.username %></p>
+            <p><strong>Employee:</strong> <%= leaveRequest.employee.fullName %></p>
             <p><strong>Leave Type:</strong> <%= leaveRequest.leaveType %></p>
             <p><strong>Start Date:</strong> <%= leaveRequest.startDate.toDateString() %></p>
             <p><strong>End Date:</strong> <%= leaveRequest.endDate.toDateString() %></p>
@@ -23,7 +23,7 @@
 
         <% if ((user.role === 'employee' && leaveRequest.status === 'pending') || 
         (user.role === 'HR' && leaveRequest.status === 'approved')) { %>
-            <div class="request-details">
+            <div class="actions">
                 <a href="/leaveRequests/<%= leaveRequest._id %>/edit" class="button">Edit</a>
 
                 <form action="/leaveRequests/<%= leaveRequest._id %>?_method=DELETE" method="POST">

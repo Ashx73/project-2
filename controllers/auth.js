@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt')
 
 const User = require('../models/user')
+const LeaveRequest = require('../models/leaveRequest')
 
 let home = (req, res) => {
     res.render('home.ejs')
@@ -72,11 +73,32 @@ const signOut = (req, res) => {
     })
 }
 
+const showDashboard = async (req, res) => {
+    const user = await User.findById(req.session.user._id)
 
-const showDashboard = (req, res) => {
-    res.render('dashboard.ejs')
+    let filter = {}
+    if (user.role === 'employee') {
+        filter = { employee: user._id }
+    }
+
+    const requests = await LeaveRequest.find(filter)
+
+    const stats = {
+        total: requests.length,
+        pending: requests.filter(request => request.status === 'pending').length,
+        approved: requests.filter(request => request.status === 'approved').length,
+        rejected: requests.filter(request => request.status === 'rejected').length,
+    }
+
+    const byType = {
+        Annual: requests.filter(request => request.leaveType === 'Annual').length,
+        Sick: requests.filter(request => request.leaveType === 'Sick').length,
+        Emergency: requests.filter(request => request.leaveType === 'Emergency').length,
+        Unpaid: requests.filter(request => request.leaveType === 'Unpaid').length,
+    }
+
+    res.render('dashboard.ejs', { user, stats, byType })
 }
-
 module.exports = {
     home,
     showSignUpForm,

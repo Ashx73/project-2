@@ -1,4 +1,5 @@
 const LeaveRequest = require('../models/leaveRequest')
+const User = require('../models/user')
 
 
 const index = async (req,res) => {
@@ -87,10 +88,25 @@ const updateStatus = async (req,res) => {
     }
     if (req.session.user.role !== 'manager') {
         return res.render('error.ejs', {message:'You are not authorized to update this request status.'})
-
     }
+
     foundLeave.status = req.body.status
     
+   if (req.body.status === 'approved' && foundLeave.leaveType !== 'Unpaid') {
+        const diffInMs = foundLeave.endDate - foundLeave.startDate
+        const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24)) + 1
+
+        const employee = await User.findById(foundLeave.employee)
+        if (employee) {
+            if (foundLeave.leaveType === 'Annual') {
+                employee.leaveBalance -= diffInDays
+            } else if (foundLeave.leaveType === 'Sick') {
+                employee.leaveBalance -= diffInDays
+            }
+            await employee.save()
+        }
+    }
+
     if(req.body.commentText && req.body.commentText.trim() !== '' ){
          foundLeave.comments.push({
             text: req.body.commentText, 

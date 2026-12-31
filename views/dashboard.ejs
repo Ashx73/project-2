@@ -2,10 +2,48 @@
 
 <body>
        <%- include('./partials/nav') %>
-    <main>
-        <h1><%= user.username %>'s Dashboard</h1>
-        <p>Only signed-in users can see this page.</p>
-        <p><a href="/">Return home</a></p>
+    <main class="dashboard-main">
+
+        <div class="header-row">
+            <h1>Welcome, <%= user.fullName %></h1>
+            <a href="/leaveRequests/new" class="button">+ New Request</a>
+        </div>
+
+        <% if (user.role === 'employee') { %>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Annual Balance</h3>
+                    <p><%= user.annualBalance %> Days</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Sick Balance</h3>
+                    <p><%= user.sickBalance %> Days</p>
+                </div>
+            </div>
+        <% } %>
+
+        <h2>Requests by Type</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Annual</h3>
+                <p><%= byType.Annual %></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Sick</h3>
+                <p><%= byType.Sick %></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Emergency</h3>
+                <p><%= byType.Emergency %></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Unpaid</h3>
+                <p><%= byType.Unpaid %></p>
+            </div>
+        </div>
     </main>   
 </body>
 </html>

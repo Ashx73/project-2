@@ -25,10 +25,13 @@ const userSchema = new mongoose.Schema({
         required: true,
         trim: true,
     },
-    leaveBalance: {
+    annualBalance: {
         type: Number,
         default: 30,
-        required: true,
+    },
+    sickBalance: {
+        type: Number,
+        default: 15,
     },
     role: {
         type: String,
